@@ -22,16 +22,35 @@ FRAME_CSS = """
 
 
 def aurora(w, h):
-    blobs = [("#0A4FE0", -0.25, -0.15, 1.0), ("#18B7F2", 0.55, 0.05, 0.75), ("#6A3DF0", -0.15, 0.55, 0.8), ("#0E7BFF", 0.6, 0.75, 0.7)]
-    s = ""
-    for c, x, y, size in blobs:
-        d = w * size
-        s += f'<div class="aur" style="background:{c};width:{d}px;height:{d}px;left:{x*w}px;top:{y*h}px"></div>'
-    return s + '<div class="gridbg"></div>'
+    """Background in the flat DevTools brand (app icon colours): light canvas with three large,
+    soft layers in the corner, echoing the icon. (Name kept for the other generators.)"""
+    def layer(cx, cy, hw, hh, col):
+        return (f'<svg style="position:absolute;left:0;top:0" width="{w}" height="{h}">'
+                f'<path d="M{cx} {cy-hh} L{cx+hw} {cy} L{cx} {cy+hh} L{cx-hw} {cy} Z" fill="{col}" '
+                f'stroke="{col}" stroke-width="{hw*0.14}" stroke-linejoin="round"/></svg>')
+    hw = max(w, h) * 0.42
+    cx, cy = w * 0.86, h * 0.92
+    return (layer(cx, cy + hw * 0.36, hw, hw * 0.52, "#EAF2FF")
+            + layer(cx, cy, hw, hw * 0.52, "#DCEBFF")
+            + layer(cx, cy - hw * 0.36, hw, hw * 0.52, "#CFE3FF"))
+
+
+# Flat DevTools brand (from the app icon): white/light-blue canvas, ink text, icon blue accents.
+BRAND_CSS = """
+.canvas{background:#F5F8FE;color:#0E1530}
+.eyebrow{color:#0A66F0}
+.head{color:#0E1530}
+.head em{background:none;-webkit-background-clip:initial;color:#0A66F0}
+.subl{color:#5D6578}
+.device{box-shadow:0 0 0 2px #2b2e36,0 30px 60px rgba(14,21,48,.22)}
+.pchip{color:#0E1530;background:#fff;border:1px solid #DDE2EC;box-shadow:0 14px 30px rgba(14,21,48,.12)}
+.win{box-shadow:0 0 0 1px rgba(14,21,48,.12),0 30px 70px rgba(14,21,48,.22)}
+.menubar{background:rgba(255,255,255,.75);color:#0E1530}
+"""
 
 
 def page(inner, extra_css=""):
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{ui.CSS}{FRAME_CSS}{extra_css}</style></head><body>{inner}</body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{ui.CSS}{FRAME_CSS}{extra_css}{BRAND_CSS}</style></head><body>{inner}</body></html>'
 
 
 # ---------- iPhone ----------

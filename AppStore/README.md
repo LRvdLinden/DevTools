@@ -1,6 +1,8 @@
 # DevTools – App Store listing (English, en-US)
 
-Everything you need to publish DevTools 1.0.0 in App Store Connect. The texts are also in `metadata/` (fastlane `deliver` layout). The images are in `screenshots/` and `promo/`.
+Everything you need to publish DevTools in App Store Connect. The texts are also in `metadata/` (fastlane `deliver` layout). The images are in the device folders, `ProductPage/` and `Promo/`.
+
+**Style (since 1.0.3, 2026-11-28):** the flat brand of the new app icon. The canvas is light (`#F5F8FE`) with the icon's three layers large in the corner. Headlines are in ink (`#0E1530`) with an accent in the icon blue (`#0A66F0`), and the chips are white. The new logo is in the images; the app screens themselves are unchanged. The Apple Watch screenshots have no background, so they stayed the same. The generator is in `_generator/` (`render.py`, `mac_shots.py`, `product_page.py`).
 
 ## App information
 
