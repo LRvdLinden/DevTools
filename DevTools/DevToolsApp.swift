@@ -67,7 +67,7 @@ struct RootView: View {
             if showSplash {
                 SplashView(progress: store.active == nil ? 1 : store.progress,
                            phase: store.active == nil ? "Welkom" : store.phase)
-                    .transition(.asymmetric(insertion: .identity, removal: .opacity.combined(with: .scale(scale: 1.2))))
+                    .transition(.asymmetric(insertion: .identity, removal: .opacity))
                     .zIndex(10)
             }
         }
@@ -97,15 +97,15 @@ struct RootView: View {
             Task { await store.refresh() }
         }
         if LaunchArgs.args.contains("-holdSplash") { return }
-        let minimum = 2.4
-        let maximum = store.active == nil ? 2.4 : (hasCache ? 4.0 : 7.0)
+        let minimum = 1.2
+        let maximum = store.active == nil ? 1.2 : (hasCache ? 3.0 : 7.0)
         while true {
             let elapsed = Date().timeIntervalSince(start)
             if elapsed >= maximum { break }
             if elapsed >= minimum && !store.loading { break }
             try? await Task.sleep(for: .milliseconds(100))
         }
-        withAnimation(.easeInOut(duration: 0.55)) { showSplash = false }
+        withAnimation(.easeOut(duration: 0.3)) { showSplash = false }
         splashFinished += 1
         scheduleReview()
     }
@@ -335,12 +335,10 @@ struct WelcomeView: View {
     var body: some View {
         ZStack {
             Color(rgb: 0x030A1C).ignoresSafeArea()
-            AuroraBackground()
             ScrollView {
                 VStack(spacing: 26) {
                     Image("SplashLogo")
                         .resizable().scaledToFit().frame(width: 112, height: 112)
-                        .shadow(color: Theme.cyan.opacity(0.5), radius: 26)
                         .scaleEffect(appear ? 1 : 0.6)
                         .padding(.top, 60)
                     VStack(spacing: 8) {

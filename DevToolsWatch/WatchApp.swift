@@ -24,14 +24,14 @@ struct DevToolsWatchApp: App {
                 .tint(Watch.accent)
                 if splash {
                     WatchSplash()
-                        .transition(.opacity.combined(with: .scale(scale: 1.2)))
+                        .transition(.opacity)
                         .zIndex(1)
                 }
             }
             .task {
                 store.activate()
-                try? await Task.sleep(for: .seconds(1.4))
-                withAnimation(.easeInOut(duration: 0.4)) { splash = false }
+                try? await Task.sleep(for: .seconds(0.9))
+                withAnimation(.easeOut(duration: 0.3)) { splash = false }
             }
         }
     }
@@ -187,29 +187,16 @@ struct WatchSplash: View {
 
     var body: some View {
         ZStack {
-            RadialGradient(colors: [Color(red: 0.05, green: 0.35, blue: 0.95), Color(red: 0.01, green: 0.04, blue: 0.12)],
-                           center: .center, startRadius: 5, endRadius: 140)
-                .ignoresSafeArea()
-            TimelineView(.animation) { ctx in
-                let t = ctx.date.timeIntervalSinceReferenceDate
-                Circle()
-                    .trim(from: 0, to: on ? 0.8 : 0)
-                    .stroke(AngularGradient(colors: [Color.cyan.opacity(0), .cyan, .white], center: .center),
-                            style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                    .frame(width: 104, height: 104)
-                    .rotationEffect(.degrees((t * 120).truncatingRemainder(dividingBy: 360)))
-            }
+            Color.black.ignoresSafeArea()
             VStack(spacing: 8) {
                 Image("SplashLogo").resizable().scaledToFit().frame(width: 64, height: 64)
-                    .scaleEffect(on ? 1 : 0.4)
+                    .scaleEffect(on ? 1 : 0.94)
                     .opacity(on ? 1 : 0)
-                    .shadow(color: .cyan.opacity(0.6), radius: 10)
-                Text("DevTools").font(.headline.weight(.heavy)).foregroundStyle(.white)
+                Text(verbatim: "DevTools").font(.headline.weight(.bold)).foregroundStyle(.white)
                     .opacity(on ? 1 : 0)
-                    .offset(y: on ? 0 : 8)
             }
         }
-        .onAppear { withAnimation(.spring(response: 0.6, dampingFraction: 0.65)) { on = true } }
+        .onAppear { withAnimation(.easeOut(duration: 0.35)) { on = true } }
     }
 }
 
