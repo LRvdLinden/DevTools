@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (build 25)
+- **Mac: new app icon in macOS style.** The new icon now also has its own Mac sizes (16 to 1024 px).
+  - It follows the macOS layout: a white rounded tile with margin and a soft shadow, the three layers and the `<>` inside.
+  - On the Mac the new launch screen is the same as on iPhone and iPad (same code).
+
 ## 1.0.3 (build 24)
 - **Version 1.0.3.**
 - **New app icon:** flat and simple.
