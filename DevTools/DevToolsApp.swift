@@ -97,8 +97,8 @@ struct RootView: View {
             Task { await store.refresh() }
         }
         if LaunchArgs.args.contains("-holdSplash") { return }
-        let minimum = 1.2
-        let maximum = store.active == nil ? 1.2 : (hasCache ? 3.0 : 7.0)
+        let minimum = 3.6   // the launch animation takes about 3.5 s
+        let maximum = store.active == nil ? 3.6 : (hasCache ? 5.0 : 8.0)
         while true {
             let elapsed = Date().timeIntervalSince(start)
             if elapsed >= maximum { break }

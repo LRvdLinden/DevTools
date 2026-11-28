@@ -5,10 +5,11 @@
 - **New app icon:** flat and simple.
   - It shows three stacked layers in blue with a white `<>` on the top layer, on a white tile.
   - It has iOS dark and tinted variants, and is also used on the Apple Watch, in the widgets and in the app itself.
-- **New launch screen:** calm and short instead of the aurora, particles, 3D tumble and orbit rings.
-  - The icon appears, its layers settle from the bottom up, the `<>` fades in and the name follows.
-  - It follows light and dark mode, shows a thin progress bar during the first load, and has no animation with Reduce Motion.
-  - It shows for at least 1.2 s instead of 2.4 s.
+- **New launch screen:** the app icon builds itself, instead of the aurora, particles, 3D tumble and orbit rings.
+  - The three layers and the `<>` fall one by one from above the screen and land on each other.
+  - The white tile then forms around them into the app icon, and a light shine sweeps over it.
+  - The name and a thin progress bar follow; the bar tracks the first data load.
+  - It takes about 3.5 seconds, follows light and dark mode, and shows everything at once without movement with Reduce Motion.
 - **Welcome screen and Apple Watch:** also without the aurora background and glow.
 
 ## 1.0.2 (build 23)
