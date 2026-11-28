@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 (build 26)
+- **"More apps from the developer":** the small "lrvdlinden.app" text under the View button is gone; the card still opens lrvdlinden.app (VoiceOver still names the site).
+- **Support and privacy site:** shows the new app icon.
+
 ## 1.0.3 (build 25)
 - **Mac: new app icon in macOS style.** The new icon now also has its own Mac sizes (16 to 1024 px).
   - It follows the macOS layout: a white rounded tile with margin and a soft shadow, the three layers and the `<>` inside.
