@@ -1,6 +1,7 @@
 # Changelog
 
-## 1.0.2 (build 24)
+## 1.0.3 (build 24)
+- **Version 1.0.3.**
 - **New app icon:** flat and simple.
   - It shows three stacked layers in blue with a white `<>` on the top layer, on a white tile.
   - It has iOS dark and tinted variants, and is also used on the Apple Watch, in the widgets and in the app itself.
